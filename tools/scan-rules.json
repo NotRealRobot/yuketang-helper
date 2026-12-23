@@ -1,0 +1,138 @@
+{
+  "_说明": "scan-public.js 的规则表。命中值全部来自本文件，脚本里不写正则；改规则不改脚本。",
+  "_用法": "cd tools && node scan-public.js [--selftest]；退出码非 0 = 有命中，不能提交",
+  "max_file_mb": 25,
+  "text_ext": [".js", ".md", ".json", ".html", ".css", ".ps1", ".txt", ".gitignore"],
+  "rules": [
+    {
+      "id": "win_path",
+      "desc": "Windows 绝对路径（会带出账户名与机器目录结构）",
+      "re": "[A-Za-z]:[\\\\/](?:Users|Documents|Program Files|ProgramData|_al|Temp|workbuddy)\\b",
+      "flags": "i",
+      "probe": "样本放在 D:\\Documents\\WorkBuddy\\雨课堂"
+    },
+    {
+      "id": "user_dir",
+      "desc": "任何 /Users/<账户名> 形态的账户目录",
+      "re": "[\\\\/]Users[\\\\/][\\w.$-]+",
+      "flags": "i",
+      "probe": "cd C:/Users/Someone/tools"
+    },
+    {
+      "id": "cookie_credential",
+      "desc": "站点会话 Cookie 名 / Set-Cookie 头",
+      "re": "vd_l_rtk|_yktk\\b|django_session|XT_TOKEN|set-cookie:",
+      "flags": "i",
+      "probe": "请求头里有 Set-Cookie: vd_l_rtk=abcdef123456"
+    },
+    {
+      "id": "jwt",
+      "desc": "JWT 形态的令牌",
+      "re": "eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{6,}",
+      "flags": "g",
+      "probe": "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N"
+    },
+    {
+      "id": "bearer",
+      "desc": "Authorization: Bearer 形态的令牌",
+      "re": "bearer[\\s\"'=:]+[A-Za-z0-9._+/-]{16,}",
+      "flags": "i",
+      "probe": "Authorization: Bearer abcdef0123456789ABCDEF"
+    },
+    {
+      "id": "private_key_pem",
+      "desc": "私钥/证书 PEM 头",
+      "re": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "flags": "g",
+      "probe": "-----BEGIN OPENSSH PRIVATE KEY-----"
+    },
+    {
+      "id": "dsn_or_hex32",
+      "desc": "Sentry DSN / 32 位十六进制密钥形态",
+      "re": "[0-9a-f]{32}@[a-z0-9.-]+",
+      "flags": "i",
+      "probe": "Raven.config('https://0123456789abcdef0123456789abcdef@sentry.example.com/11')"
+    },
+    {
+      "id": "email",
+      "desc": "邮箱地址",
+      "re": "[\\w.+-]+@[a-z0-9-]+\\.[a-z]{2,}",
+      "flags": "g",
+      "probe": "有问题联系 zhang.san@example.edu.cn"
+    },
+    {
+      "id": "cn_phone",
+      "desc": "11 位手机号",
+      "re": "(?<![0-9])1[3-9][0-9]{9}(?![0-9])",
+      "flags": "g",
+      "probe": "联系电话 13800138000"
+    },
+    {
+      "id": "long_hex",
+      "desc": "40 位以上十六进制串（哈希/密钥）",
+      "re": "\\b[0-9a-f]{40,}\\b",
+      "flags": "i",
+      "probe": "sha1 0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "id": "third_party_courseware",
+      "desc": "第三方教材/课件内容指纹（样本必须是合成内容，见 tools/make-fixtures.js）",
+      "re": "thomas['’]?\\s*calculus|tcu13ge|SI Units|equilibrium values|first-order linear differential",
+      "flags": "i",
+      "probe": "这一页取自 Thomas' Calculus 13e 的 Chapter 9"
+    },
+    {
+      "id": "device_identity",
+      "desc": "具体机型（可反推使用者，公开仓建议写成「安卓平板」）",
+      "re": "小米平板|MIUI|Redmi|Galaxy Tab",
+      "flags": "i",
+      "probe": "环境：小米平板5 / MIUI14 / 安卓13"
+    },
+    {
+      "id": "agent_internals",
+      "desc": "本地 agent 工具的内部路径与结构",
+      "re": "\\.workbuddy[\\\\/]|app\\.asar|session-restore-backup",
+      "flags": "i",
+      "probe": "解释器在 C:\\Users\\me\\.workbuddy\\binaries\\node"
+    },
+    {
+      "id": "private_dir_ref",
+      "desc": "引用了仓库外的本地留存目录（公开仓里读不到，且会暴露本机布局）",
+      "re": "雨课堂-本地留存|fixtures-real|技术笔记-§九",
+      "flags": "g",
+      "probe": "原始 61 页在 雨课堂-本地留存/2026-10-15/fixtures-real"
+    }
+  ],
+  "allow": [
+    {
+      "file": ".gitignore",
+      "rule": "agent_internals",
+      "why": "忽略规则本身必须写出 /.workbuddy/ 这个名字"
+    },
+    {
+      "file": "tools/scan-rules.json",
+      "rule": "*",
+      "why": "规则表与探针样本天然含全部模式串"
+    },
+    {
+      "file": "tools/scan-public.js",
+      "rule": "*",
+      "why": "扫描器自身"
+    },
+    {
+      "file": "tools/test-security.js",
+      "rule": "*",
+      "why": "静态断言表里写的是被检字符串本身"
+    },
+    {
+      "file": "README.md",
+      "rule": "agent_internals",
+      "why": "有意告知读者 .workbuddy/ 不入库，不是泄露"
+    },
+    {
+      "file": "docs/技术笔记.md",
+      "rule": "agent_internals",
+      "why": "同上：文档索引里指向本地协作笔记，README 已标注不入库"
+    }
+  ]
+}
