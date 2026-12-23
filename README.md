@@ -1,5 +1,7 @@
 # 雨课堂助手 · YuKeTang Helper
 
+**简体中文** ｜ [English](./README.en.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/script-Tampermonkey-orange.svg)](#安装)
 
@@ -22,6 +24,12 @@
 | **桌面版强制** | 安卓 / 平板伪装成 Windows 桌面版，绕开站点「UA 含移动端词就跳 `/m/v2`」的守卫。装好即生效，全站覆盖。 |
 | **课件导出 PDF** | 在 `/web/print` 把每张幻灯片合成 PDF 直接下载，可叠加**可搜索文字层**（英语 / 简体中文）。 |
 | **PDF 书签** | 自动识别「小节标题页」，在 PDF 里生成可跳转目录。默认开启，无需操作。 |
+
+## 界面
+
+<p align="center">
+  <img src="./docs/panel-preview.png" alt="控制面板（左：浅色；右：深色）" width="720">
+</p>
 
 ## 使用
 
@@ -65,8 +73,6 @@
   个别阅读器的选中框可能偏移；**其它语言未测**，需按上方「自定义」改 `OCR_LANG`。
 - **书签按英文教材模板标定**：中文课件的标题位置多半对不上，这类课件不会生成书签。
 - 导出期间请勿切走页面；首次 OCR 需联网下载模型。
-- 站点改版可能让卡片选择器失效 —— 点面板的「导出诊断信息」，把内容贴到
-  [Issues](https://github.com/NotRealRobot/yuketang-helper/issues)。
 
 ## 常见问题
 
