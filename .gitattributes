@@ -1,0 +1,12 @@
+# 行尾统一：仓库内一律 LF，检出时也是 LF。
+# 不加这条，Windows 上的 core.autocrlf 会让同一文件在不同机器上
+# 产生「改一行、显示整份重写」的假 diff。
+* text=auto eol=lf
+
+# Windows PowerShell 脚本保留 CRLF
+*.ps1 text eol=crlf
+
+# 二进制，不做任何转换
+*.jpg binary
+*.png binary
+*.pdf binary

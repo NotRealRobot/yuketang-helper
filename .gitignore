@@ -1,0 +1,28 @@
+# 本地留存：agent 会话日志与工作区迁移脚本（含机器绝对路径、账户名、未过滤的网页抓取全文）
+/.workbuddy/
+
+# 测试中间产物（test-pdf-writer.js 每次跑都会重写）
+/tools/out/
+
+# 站点响应快照与解混淆过程材料 —— 第三方前端代码的副本，不入库
+/archive/
+
+# 研究时下载的 tesseract.js / tessdoc 文档与源码副本（第三方资料，不入库）
+/api7.md
+/df.html
+/dfiles.html
+/faq2.html
+/ws.js
+
+# 编辑过程留下的临时文件
+*.tmp.*
+
+# 依赖与系统杂物
+node_modules/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# tesseract.js 会把语言包下到当前工作目录（跑 tools/ocr.js 时产生，可重下）
+*.traineddata
+*.traineddata.gz
