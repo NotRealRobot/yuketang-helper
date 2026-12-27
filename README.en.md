@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/script-Tampermonkey-orange.svg)](#installation)
 
-A Tampermonkey userscript for the YuKeTang web app: **lets Android tablets and phones use the desktop site**, and exports courseware as **searchable PDFs with bookmarks**.
+A Tampermonkey userscript built for the YuKeTang web app: **fully spoofs the mobile UA as desktop**, enabling the YuKeTang web app on mobile devices; and exports courseware with printing enabled as **searchable PDFs with bookmarks**.
 
 ⚠️ **Unofficial project** — not affiliated with YuKeTang, XuetangX, or their operators. Please read the [Disclaimer](#disclaimer) before use.
 
@@ -13,7 +13,7 @@ A Tampermonkey userscript for the YuKeTang web app: **lets Android tablets and p
 
 1. Install the [Tampermonkey](https://www.tampermonkey.net/) extension.
 2. Download [`雨课堂助手.user.js`](https://github.com/NotRealRobot/yuketang-helper/raw/main/雨课堂助手.user.js) and import it into Tampermonkey.
-3. Open `yuketang.cn`; the "雨课堂助手" panel appears at the bottom-right.
+3. Open `yuketang.cn`; the "雨课堂助手" panel appears on the YuKeTang web app — installation succeeded.
 
 > Locally imported `.user.js` files do not update themselves; download and import again for a new version.
 
@@ -21,9 +21,9 @@ A Tampermonkey userscript for the YuKeTang web app: **lets Android tablets and p
 
 | Feature | Details |
 |---|---|
-| **Desktop mode** | Spoofs a Windows desktop UA on Android tablets / phones, bypassing the site's "mobile UA → `/m/v2`" guard. Active site-wide once installed. |
+| **Desktop mode** | Spoofs a Windows desktop UA on Android tablets / phones, bypassing the site's guard. Active site-wide. |
 | **PDF export** | On `/web/print`, composites each slide into a downloadable PDF, optionally with a **searchable text layer** (English / Simplified Chinese). |
-| **PDF bookmarks** | Recognizes "section title pages" and writes a clickable PDF outline. On by default. |
+| **PDF bookmarks** | Recognizes "section title pages" and writes PDF bookmarks. On by default. |
 
 ## Interface
 
@@ -33,9 +33,9 @@ A Tampermonkey userscript for the YuKeTang web app: **lets Android tablets and p
 
 ## Usage
 
-**Desktop mode**: active on install; to turn it off, change `SPOOF_UA` at the top of the script. Keep tablets in landscape.
+**Desktop mode**: enabled by default; to turn it off, change `SPOOF_UA` at the top of the script.
 
-**PDF export**: once your teacher opens the print page, go to `/web/print` and click **Generate PDF** in the bottom-right panel.
+**PDF export**: once your teacher opens the print page, go to `/web/print` and click **Generate PDF** in the panel.
 
 | Panel option | Choices |
 |---|---|
@@ -43,8 +43,8 @@ A Tampermonkey userscript for the YuKeTang web app: **lets Android tablets and p
 | Quality | **HD** (long side 2200 px, default) / **Standard** (long side 1600 px) |
 | Text layer | **Body text only** (default) / **All** / **Off** |
 
-- **Do not leave the page** while generating; click the same button again to cancel (stops immediately).
-- First use downloads about 3.7 MB of OCR models (English + Simplified Chinese), then uses the browser cache; offline it falls back to an image-only PDF.
+- **Do not leave the page** while generating; click **中止** (Abort) to cancel.
+- First use downloads about 3.7 MB of OCR models (English + Simplified Chinese), then uses the browser cache.
 - Bookmarks depend on the text layer; **turn the text layer off and no bookmarks are generated**.
 
 ## Customization
@@ -63,14 +63,14 @@ The script starts with a set of constants; edit, re-import, and the change takes
 | Multi-line title gap | `SUB_GAP` | `0.100` | top spacing between consecutive title lines |
 | OCR parallelism | `OCR_MAX_WORKERS` / `OCR_AUTO_SCALE` | 4 / true | set `OCR_MAX_WORKERS` to 1 if it stutters |
 
-**OCR language**: default `eng+chi_sim`. Only English and Simplified Chinese have been measured; other languages are untested.
+**OCR language**: default `eng+chi_sim`. Only English and Simplified Chinese have been measured.
 To switch, set `OCR_LANG` to a tesseract language code, e.g. `'jpn'`, `'chi_tra'`, or a mix like `'eng+jpn'`.
 The matching language pack is downloaded on first use.
 
 ## Known limitations
 
 - **OCR supports English and Simplified Chinese only by default** (`eng+chi_sim`): English is accurate; Chinese recall is about 88–96% and no fonts are embedded, so selection boxes in some readers may be offset; **other languages are untested** — change `OCR_LANG` as described above.
-- **Bookmarks are calibrated on an English textbook template**: Chinese courseware usually will not match and gets no bookmarks.
+- **Bookmarks are calibrated on a specific textbook template**: other courseware usually will not match and gets no bookmarks.
 - Do not leave the page during export; first OCR use needs network access to download the model.
 
 ## FAQ
